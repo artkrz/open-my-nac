@@ -177,6 +177,22 @@ For going further, it is worth checking [f-io/LIVI](https://github.com/f-io/LIVI
 an open-source CarPlay / Android Auto head unit stack that replaces the factory
 infotainment software entirely instead of patching it.
 
+---
+
+## Firmware updates, recovery & revert root
+
+Community mods often target **one specific firmware build**, and a patch applied to the wrong
+one can leave the head unit misbehaving - there is no downgrade path, so check which update
+your NAC runs before installing anything.
+
+[**psa-nac-firmware-reverse-engineering**](https://github.com/ludwig-v/psa-nac-firmware-reverse-engineering)
+indexes every official PSA package (Wave 1-4, AIO, Chinese NAC / RCC): update ID, download
+link, signing-certificate validity and signature verdict. Pick a line marked ✅ - the head unit
+rejects a package whose certificate has expired.
+
+**Revert root** is done with a firmware update: pick the official package matching your unit's
+hardware reference from that list, install it, and the NAC comes back stock.
+
 ## ⚠️ Read this first (responsibility & security)
 
 - **Your vehicle, your responsibility.** Unofficial hobbyist tool, not
@@ -242,6 +258,7 @@ builds all three into `out\presets\`.
 | no `OPEN-MY-NAC` network | give the board 10 s; check the USB port powers it |
 | install never starts | the NAC must join the AP first (Step 6.2), one shot per NAC boot: restart the car and replug |
 | terminal shows nothing | press ENTER once, the shell prompt waits for you |
+| head unit misbehaves after a mod | reinstall your official build: [Firmware updates, recovery & revert root](#firmware-updates-recovery--revert-root) |
 
 ## Credits & license
 
