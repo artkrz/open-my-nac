@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" role="img" aria-label="Wiring: ESP32-S3 3V3 to OLED VDD, GND to GND, GPIO9 to SCK, GPIO8 to SDA">
+  <rect x="0" y="0" width="900" height="470" rx="16" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="899" height="469" rx="16" fill="none" stroke="#e3e0d8"/>
+
+  <text x="30" y="42" font-size="22" font-weight="700" fill="#1b1b1f">Optional OLED &#8594; ESP32-S3 wiring</text>
+  <text x="30" y="66" font-size="14" fill="#6b6b72">128&#215;64 I&#178;C SSD1306 &#183; four wires &#183; defaults SDA = GPIO8, SCK = GPIO9</text>
+
+  <!-- ESP32-S3 board -->
+  <rect x="70" y="120" width="250" height="250" rx="10" fill="#202327" stroke="#0d0e10"/>
+  <text x="195" y="146" font-size="14" font-weight="700" fill="#e9eef1" text-anchor="middle">ESP32-S3</text>
+  <rect x="96" y="176" width="92" height="150" rx="5" fill="#c3c8ce" stroke="#9aa0a7"/>
+  <text x="142" y="256" font-size="11" fill="#5f666d" text-anchor="middle" transform="rotate(-90 142 256)">WROOM / N16R8</text>
+  <rect x="168" y="362" width="54" height="16" rx="7" fill="#101113"/>
+  <text x="195" y="392" font-size="11" fill="#8b8f94" text-anchor="middle">USB-C</text>
+
+  <!-- OLED module -->
+  <rect x="580" y="120" width="250" height="250" rx="10" fill="#15171c" stroke="#070809"/>
+  <rect x="604" y="150" width="202" height="120" rx="5" fill="#f2c200"/>
+  <text x="705" y="205" font-size="15" font-weight="700" fill="#2a2300" text-anchor="middle">OLED</text>
+  <text x="705" y="226" font-size="11" fill="#5a4b00" text-anchor="middle">128&#215;64 yellow</text>
+  <text x="705" y="300" font-size="11" fill="#9aa0a7" text-anchor="middle">SSD1306 / SH1106</text>
+
+  <!-- wires + pins: row y = 165, 210, 255, 300 -->
+  <!-- GND -->
+  <path d="M320 165 C 420 165, 480 165, 580 165" fill="none" stroke="#6b7280" stroke-width="5" stroke-linecap="round"/>
+  <!-- 3V3 -> VDD -->
+  <path d="M320 210 C 420 210, 480 210, 580 210" fill="none" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/>
+  <!-- GPIO9 -> SCK -->
+  <path d="M320 255 C 420 255, 480 255, 580 255" fill="none" stroke="#2faa52" stroke-width="5" stroke-linecap="round"/>
+  <!-- GPIO8 -> SDA -->
+  <path d="M320 300 C 420 300, 480 300, 580 300" fill="none" stroke="#2d7ff0" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- ESP pin pads + labels (inside, left of edge) -->
+  <g font-size="13" fill="#e9eef1" text-anchor="end">
+    <circle cx="320" cy="165" r="6" fill="#d9b24a"/><text x="312" y="169">GND</text>
+    <circle cx="320" cy="210" r="6" fill="#d9b24a"/><text x="312" y="214">3V3</text>
+    <circle cx="320" cy="255" r="6" fill="#d9b24a"/><text x="312" y="259">GPIO9</text>
+    <circle cx="320" cy="300" r="6" fill="#d9b24a"/><text x="312" y="304">GPIO8</text>
+  </g>
+
+  <!-- OLED pin pads + labels (inside, right of edge) -->
+  <g font-size="13" fill="#e9eef1" text-anchor="start">
+    <circle cx="580" cy="165" r="6" fill="#d9b24a"/><text x="588" y="169">GND</text>
+    <circle cx="580" cy="210" r="6" fill="#d9b24a"/><text x="588" y="214">VDD</text>
+    <circle cx="580" cy="255" r="6" fill="#d9b24a"/><text x="588" y="259">SCK</text>
+    <circle cx="580" cy="300" r="6" fill="#d9b24a"/><text x="588" y="304">SDA</text>
+  </g>
+
+  <!-- net labels above each wire -->
+  <g font-size="12" fill="#55555c" text-anchor="middle">
+    <text x="450" y="157">ground</text>
+    <text x="450" y="202">3V3 power</text>
+    <text x="450" y="247">I&#178;C clock (SCL)</text>
+    <text x="450" y="292">I&#178;C data</text>
+  </g>
+
+  <!-- warning / notes -->
+  <rect x="30" y="398" width="840" height="48" rx="8" fill="#fff4e5" stroke="#f1c27d"/>
+  <text x="46" y="420" font-size="13" font-weight="700" fill="#7a4a00">VDD &#8594; 3V3, never 5V.</text>
+  <text x="46" y="438" font-size="12.5" fill="#6b5a2e">The S3 GPIOs are not 5&#160;V tolerant. Change pins at runtime with the web console: oled pins &lt;sda&gt; &lt;scl&gt;.</text>
+</svg>

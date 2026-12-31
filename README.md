@@ -230,6 +230,8 @@ You can attach a 128×64 I2C SSD1306 OLED (0x3C / 0x3D) to see the boot splash,
 Wi-Fi/NAC state, and install progress without opening the web UI. Boards
 without a panel are unaffected (one `oled: no panel` log line at boot).
 
+<img src="docs/oled-wiring.svg" alt="OLED to ESP32-S3 wiring: GND-GND, 3V3-VDD, GPIO9-SCK, GPIO8-SDA" width="640">
+
 - **Wiring**: `VDD` → **3V3 (NOT 5V — ESP32-S3 GPIOs are not 5 V tolerant)**,
   `GND` → `GND`, `SCK` → `GPIO9`, `SDA` → `GPIO8`.
 - **Commands** (in the web console): `oled` (status/address), `oled on|off`,
