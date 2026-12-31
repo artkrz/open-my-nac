@@ -1,7 +1,7 @@
-idf_component_register(SRCS "main.c" "nac_builder.c"
+idf_component_register(SRCS "main.c" "nac_builder.c" "oled.c" "oled_ui.c"
                        INCLUDE_DIRS "."
                        REQUIRES nvs_flash esp_wifi esp_netif esp_event
-                                esp_http_server lwip app_update spi_flash
+                                esp_http_server lwip app_update spi_flash driver
                        EMBED_TXTFILES "www/index.html"
                        EMBED_FILES "nac-ssh.tar")
 

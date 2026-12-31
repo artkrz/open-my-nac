@@ -1,5 +1,5 @@
 dependencies:
-  idf: ">=5.0"
+  idf: ">=5.2"
   # esp_tinyusb: the IDF USB-device glue (S3 PHY grab, OTG interrupts, VBUS).
   # The bare tinyusb stack alone never leaves the USB-Serial-JTAG PHY.
   espressif/esp_tinyusb: "3.0.1"

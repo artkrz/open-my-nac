@@ -224,9 +224,27 @@ hardware reference from that list, install it, and the NAC comes back stock.
 
 ---
 
+## Optional OLED
+
+You can attach a 128×64 I2C SSD1306 OLED (0x3C / 0x3D) to see the boot splash,
+Wi-Fi/NAC state, and install progress without opening the web UI. Boards
+without a panel are unaffected (one `oled: no panel` log line at boot).
+
+<img src="docs/oled-wiring.svg" alt="OLED to ESP32-S3 wiring: GND-GND, 3V3-VDD, GPIO9-SCK, GPIO8-SDA" width="640">
+
+- **Wiring**: `VDD` → **3V3 (NOT 5V — ESP32-S3 GPIOs are not 5 V tolerant)**,
+  `GND` → `GND`, `SCK` → `GPIO9`, `SDA` → `GPIO8`.
+- **Commands** (in the web console): `oled` (status/address), `oled on|off`,
+  `oled pins <sda> <scl>` (reboot to apply).
+- **SH1106 panels**: if your 1.3" module uses an SH1106 controller instead of
+  SSD1306 (shifted 2 px horizontally), uncomment `#define OLED_SH1106` in
+  `main/oled.c` and build from source.
+
+---
+
 ## Build from source (optional)
 
-ESP-IDF ≥ 5.x (`idf.py set-target esp32s3 && idf.py build`); components come
+ESP-IDF ≥ 5.2 (`idf.py set-target esp32s3 && idf.py build`); components come
 from `main/idf_component.yml`. Run `python tools/patch_tusb.py` once after any
 managed_components update: it makes tinyusb's control callbacks weak so the
 gadget's own descriptors win. `sdkconfig.defaults` carries the essentials:
