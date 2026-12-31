@@ -61,6 +61,7 @@
 #include "nac_builder.h"
 #include "driver/gpio.h"
 #include "led_strip.h"       /* WS2812 status LED */
+#include "oled.h"
 
 /* snprintf("%s") into fixed buffers is deliberate truncation-by-design all
  * over this file; GCC 13 escalates it to an error under -Werror=all */
@@ -554,6 +555,30 @@ static void led_init(void)
     xTaskCreate(led_task, "led", 6144, NULL, 3, NULL);   /* RMT refresh + ISR frames need the slack */
     NLOG("led: %s gpio %d (%s)", s_led_type == LEDT_WS2812 ? "ws2812" : "gpio",
          s_led_gpio, led_mode_str());
+}
+
+int oled_led_gpio(void)
+{
+    return s_led_gpio;
+}
+
+void oled_get_status(oled_status_t *st)
+{
+    if (!st) return;
+    memset(st, 0, sizeof *st);
+    st->ap_on  = true;
+    st->sta_on = g_sta_on;
+    st->nac_on = g_nac_on;
+    switch (g_inst) {
+        case INST_RUNNING: st->inst = OLED_INST_RUNNING; break;
+        case INST_DONE:    st->inst = OLED_INST_DONE;    break;
+        case INST_FAIL:    st->inst = OLED_INST_FAIL;    break;
+        default:           st->inst = OLED_INST_IDLE;    break;
+    }
+    snprintf(st->nac_ip, sizeof st->nac_ip, "%s", g_nac_ip);
+    snprintf(st->step,   sizeof st->step,   "%s", g_inst_step);
+    snprintf(st->fw,     sizeof st->fw,     "%s", NAC_FW_VERSION);
+    snprintf(st->ssid,   sizeof st->ssid,   "%s", NAC_AP_SSID);
 }
 
 static void inst_set_step(const char *s)
@@ -1247,6 +1272,7 @@ static void nac_exec(const char *line, char *out, size_t outsz)
             "proxy [ip] [port=23] | proxy off   (no args: the detected NAC)\n"
             "sta <ssid> [pass] | sta off\n"
             "led off|on|blink|auto | led ws [pin] | led gpio <pin>\n"
+            "oled [on|off|pins <sda> <scl>]\n"
             "other lines go to the proxy while it is open");
     } else if (!strcmp(kw, "status")) {
         RET("family  : combo %d (%s)\nhelper  : 0x%08x  eps 3.10.17-rt12/%u 3.10.53-rt56/%u\n"
@@ -1431,6 +1457,8 @@ static void nac_exec(const char *line, char *out, size_t outsz)
                 RET("led: %s gpio %d", ty == LEDT_WS2812 ? "ws2812" : "gpio", pin);
             }
         }
+    } else if (!strcmp(kw, "oled")) {
+        oled_cmd(rest, out, outsz);
     } else if (!strcmp(kw, "sta")) {
         if (!rest[0] || !strcmp(rest, "off")) {
             esp_wifi_disconnect();
@@ -1711,17 +1739,18 @@ static esp_err_t h_api_post(httpd_req_t *r)
     char text[256] = "";
     json_str(body, "text", text, sizeof text);
 
-    char out[384];
-    nac_exec(text, out, sizeof out);
-
-    char esc[832];
-    jesc(esc, sizeof esc, out);
-    char *resp = malloc(1024);
-    if (resp) {
-        snprintf(resp, 1024, "{\"out\":\"%s\"}", esc);
+    struct {
+        char out[1024];
+        char esc[2048];
+        char resp[2080];
+    } *buf = malloc(sizeof *buf);
+    if (buf) {
+        nac_exec(text, buf->out, sizeof buf->out);
+        jesc(buf->esc, sizeof buf->esc, buf->out);
+        snprintf(buf->resp, sizeof buf->resp, "{\"out\":\"%s\"}", buf->esc);
         httpd_resp_set_type(r, "application/json");
-        httpd_resp_send(r, resp, (ssize_t) strlen(resp));
-        free(resp);
+        httpd_resp_send(r, buf->resp, (ssize_t) strlen(buf->resp));
+        free(buf);
     } else {
         httpd_resp_sendstr(r, "{\"out\":\"oom\"}");
     }
@@ -1868,6 +1897,7 @@ void app_main(void)
 
     wifi_init();
     led_init();
+    oled_init();
 
     httpd_config_t hc = HTTPD_DEFAULT_CONFIG();
     hc.max_uri_handlers = 4;
